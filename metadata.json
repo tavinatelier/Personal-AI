@@ -1,0 +1,6 @@
+{
+  "name": "Bela AI Voice Assistant",
+  "description": "An interactive, sweet anime girl operating ecosystem named Bela, powered by a self-improving, V8 Continuous Autonomous Lifecycle OS and 11-node cooperative swarm agent cluster.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

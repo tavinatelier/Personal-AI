@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # FastAPI Python Backend
+  backend:
+    build:
+      context: .
+      dockerfile: deployment/dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ENVIRONMENT=development
+      - PORT=8000
+    volumes:
+      - ./backend:/app/backend
+      - ./ai:/app/ai
+      - ./voice:/app/voice
+      - ./memory:/app/memory
+      - ./automation:/app/automation
+      - ./integrations:/app/integrations
+      - sqlite_data:/app/data
+    restart: always
+
+  # React Frontend (Production or Dev mode)
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    depends_on:
+      - backend
+    restart: always
+
+  # Vector Database for Bela's Memory (ChromaDB)
+  chromadb:
+    image: chromadb/chroma:0.5.3
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/data
+    restart: always
+
+volumes:
+  sqlite_data:
+  chroma_data:

@@ -1,0 +1,66 @@
+# Python exclusions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv
+venv/
+ENV/
+env/
+python/
+
+# Database / Vector DB exclusions
+*.db
+*.sqlite
+*.sqlite3
+chroma_data/
+.chroma/
+
+# Node/React exclusions
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+.stylelintcache
+.node_repl_history
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+
+# Environmental secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example.local
+
+# IDEs and OS exclusions
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
